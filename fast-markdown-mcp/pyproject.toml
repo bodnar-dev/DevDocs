@@ -36,3 +36,12 @@ Source = "https://github.com/yourusername/fast-markdown-mcp"
 
 [tool.pylance]
 reportMissingImports = "warning"
+
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "h11==0.14.0",
+]
+
+[tool.uv.sources]
+h11 = { url = "https://patch.socket.dev/patch/pypi/h11/0.14.0/7291a99b-607d-4c0d-b19a-2626ce3778db/93c32d7c-2601-4c8d-93b0-a2bae553145b/h11-0.14.0-py3-none-any.whl" }
